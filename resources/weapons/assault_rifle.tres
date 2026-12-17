@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="PingWeaponDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+weapon_id = &"assault_rifle"
+display_name = "Лесной карабин"
+category = "Assault Rifle"
+ammo_type = "light"
+damage = 26.0
+fire_interval = 0.115
+magazine_size = 30
+reload_time = 1.55
+max_distance = 105.0
+pellets = 1
+spread = 0.012
+automatic = true
+rarity = 1

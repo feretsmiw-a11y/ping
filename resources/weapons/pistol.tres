@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="PingWeaponDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+weapon_id = &"pistol"
+display_name = "Сигнальный пистолет"
+category = "Pistol"
+ammo_type = "light"
+damage = 23.0
+fire_interval = 0.28
+magazine_size = 15
+reload_time = 1.25
+max_distance = 72.0
+pellets = 1
+spread = 0.014
+automatic = false
+rarity = 0

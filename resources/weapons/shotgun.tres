@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="PingWeaponDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+weapon_id = &"shotgun"
+display_name = "Громовой дробовик"
+category = "Shotgun"
+ammo_type = "shells"
+damage = 10.0
+fire_interval = 0.82
+magazine_size = 8
+reload_time = 1.9
+max_distance = 38.0
+pellets = 9
+spread = 0.055
+automatic = false
+rarity = 1

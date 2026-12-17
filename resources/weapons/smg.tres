@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="PingWeaponDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+weapon_id = &"smg"
+display_name = "Шёпот"
+category = "SMG"
+ammo_type = "light"
+damage = 16.0
+fire_interval = 0.075
+magazine_size = 36
+reload_time = 1.6
+max_distance = 62.0
+pellets = 1
+spread = 0.032
+automatic = true
+rarity = 2
