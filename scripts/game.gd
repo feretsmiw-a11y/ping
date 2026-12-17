@@ -36,6 +36,18 @@ func _ready() -> void:
 	_build_hud()
 	_draw_zone()
 	refresh_hud()
+	call_deferred("_validate_startup")
+
+
+func _validate_startup() -> void:
+	var active_camera := get_viewport().get_camera_3d()
+	if active_camera == null:
+		push_error("PING startup failed: the third-person camera is not active.")
+		return
+	if bots.size() != BOT_COUNT or _status_label == null:
+		push_error("PING startup failed: arena or HUD did not finish initializing.")
+		return
+	print("PING startup OK: camera active, %d bots, arena and HUD ready." % bots.size())
 
 
 func _process(delta: float) -> void:

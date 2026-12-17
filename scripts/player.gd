@@ -29,12 +29,16 @@ func _ready() -> void:
 	_pivot.position = Vector3(0.0, 1.45, 0.0)
 	add_child(_pivot)
 	var spring := SpringArm3D.new()
-	spring.spring_length = 4.8
+	spring.name = "ThirdPersonSpringArm"
+	spring.spring_length = 5.4
 	spring.margin = 0.25
+	spring.add_excluded_object(get_rid())
 	_pivot.add_child(spring)
 	_camera = Camera3D.new()
+	_camera.name = "PlayerCamera"
 	_camera.current = true
 	spring.add_child(_camera)
+	_camera.make_current()
 	_pivot.rotation.x = _pitch
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 

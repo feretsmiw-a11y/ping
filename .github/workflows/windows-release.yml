@@ -32,6 +32,15 @@ jobs:
       - name: Import project and validate scripts
         run: godot --headless --editor --path . --quit
 
+      - name: Smoke test game startup and active camera
+        run: |
+          set -o pipefail
+          godot --headless --path . --quit-after 120 2>&1 | tee runtime-smoke.log
+          grep -F 'PING startup OK:' runtime-smoke.log
+          if grep -Eq 'SCRIPT ERROR:|Parse Error:|ERROR:|PING startup failed' runtime-smoke.log; then
+            exit 1
+          fi
+
       - name: Export Windows x64 executable
         run: |
           mkdir -p build
