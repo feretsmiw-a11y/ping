@@ -3,11 +3,12 @@
   "version": "0.2.0",
   "private": true,
   "description": "PING Windows-first network diagnostics and game library",
+  "author": "PING contributors",
   "main": "desktop-main.cjs",
   "scripts": {
     "start": "node server.js",
     "desktop": "electron .",
-    "dist:win": "electron-builder --win nsis --x64",
+    "dist:win": "electron-builder --win nsis --x64 --publish never",
     "test": "node --test"
   },
   "devDependencies": {
