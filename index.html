@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0e12" />
+  <title>Ping — игровой интернет без лагов</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Ping, главная">
+        <span class="brand-mark"><i></i><i></i><i></i></span>
+        <span>ping<span class="brand-dot">.</span></span>
+      </a>
+      <div class="sidebar-label">МЕНЮ</div>
+      <nav class="primary-nav" aria-label="Основное меню">
+        <button class="nav-item active" data-page="Обзор"><span class="nav-icon grid-icon">▦</span>Обзор</button>
+        <button class="nav-item" data-page="Мои игры"><span class="nav-icon">⌘</span>Мои игры <span class="nav-count" id="game-count">11</span></button>
+        <button class="nav-item" data-page="Сеть"><span class="nav-icon">⌁</span>Сеть</button>
+      </nav>
+      <div class="sidebar-label tools-label">ИНСТРУМЕНТЫ</div>
+      <nav class="primary-nav" aria-label="Инструменты">
+        <button class="nav-item" data-page="История"><span class="nav-icon">◷</span>История</button>
+        <button class="nav-item" data-page="Настройки"><span class="nav-icon">⚙</span>Настройки</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="pro-card">
+          <div class="pro-top"><span class="pro-spark">◎</span><span>Локальная версия</span><span class="pro-tag">ПК</span></div>
+          <p>Тесты выполняются<br />на этом компьютере.</p>
+          <button class="pro-link" type="button">О приложении <span>↗</span></button>
+        </div>
+        <button class="profile" type="button" aria-label="Профиль пользователя">
+          <span class="avatar">P</span><span class="profile-copy"><strong>Локальный профиль</strong><small>Данные хранятся на этом ПК</small></span><span class="profile-menu">···</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Главная</span><b>/</b><strong id="crumb-current">Обзор</strong></div>
+        <div class="top-actions"><span class="status-pill" id="system-pill"><i></i> Проверяю устройство…</span><button class="detect-toggle active" id="detect-toggle" aria-pressed="true">Автопоиск: вкл</button><button class="detect-toggle" id="monitor-toggle" aria-pressed="false">Монитор: выкл</button><button class="icon-button" aria-label="Уведомления">♧<span class="notification-dot"></span></button></div>
+      </header>
+
+      <div class="content">
+        <section class="welcome-row">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span>ЧЕТВЕРГ, 17 ДЕКАБРЯ</div><h1>Проверь своё <span>соединение.</span></h1><p class="intro">Измерим отклик вашего соединения до тестовых узлов.</p></div>
+          <button class="add-game" id="add-game"><span>＋</span> Добавить игру</button>
+        </section>
+
+        <section class="hero-card" aria-labelledby="game-title">
+          <div class="hero-noise"></div>
+          <div class="hero-copy">
+            <div class="game-label"><span class="live-dot"></span>СЕТЕВАЯ ДИАГНОСТИКА <span class="label-divider"></span><span class="game-platform">РЕАЛЬНЫЙ ТЕСТ</span></div>
+            <h2 id="game-title">VALORANT</h2>
+            <p class="hero-description">Проверим задержку соединения<br />до нескольких публичных узлов.</p>
+            <div class="hero-controls">
+              <button class="boost-button" id="boost-button"><span class="boost-icon">↗</span><span id="boost-label">Проверить сеть</span><span class="button-arrow">→</span></button>
+              <button class="change-game" id="change-game">Выбрать игру <span>⌄</span></button>
+            </div>
+            <div class="game-selector" id="game-selector" hidden>
+              <button data-game="VALORANT">VALORANT <small>Riot Games</small></button>
+              <button data-game="DOTA 2">DOTA 2 <small>Valve</small></button>
+              <button data-game="CS2">CS2 <small>Valve</small></button>
+              <button data-game="APEX LEGENDS">APEX LEGENDS <small>EA</small></button>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-glow"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="map-line line-a"></div><div class="map-line line-b"></div><div class="map-line line-c"></div><div class="map-line line-d"></div>
+            <span class="map-node node-one"></span><span class="map-node node-two"></span><span class="map-node node-three"></span><span class="map-node node-four"></span>
+            <div class="target"><span></span><b>LOW<br />LATENCY</b></div>
+            <div class="map-label label-west">ВАША СЕТЬ <i></i></div><div class="map-label label-east"><i></i> ТЕСТОВЫЕ УЗЛЫ <span>3</span></div>
+            <div class="map-coordinate">TCP CHECK · 443 <b>3 NODES</b></div>
+          </div>
+          <div class="hero-corner">NETWORK TEST <span>01</span></div>
+        </section>
+
+        <section class="metrics-grid" aria-label="Показатели сети">
+          <article class="metric-card ping-metric">
+            <div class="metric-heading"><span id="latency-title">СРЕДНИЙ PING · ICMP</span><span class="metric-icon">⌁</span></div>
+            <div class="metric-value"><strong id="ping-value">—</strong><span>мс</span><em class="trend" id="ping-trend">нет данных</em></div>
+            <div class="sparkline" id="latency-samples" aria-label="График измеренных сетевых проб"></div>
+            <div class="metric-foot"><span>5 последовательных проб на узел</span><span id="diagnostic-state">ОЖИДАНИЕ</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-heading"><span id="jitter-title">JITTER · ICMP</span><span class="metric-icon packet-icon">⌁</span></div>
+            <div class="metric-value"><strong id="jitter-value">—</strong><span>мс</span></div>
+            <div class="loss-track"><span id="jitter-bar"></span></div>
+            <div class="metric-foot"><span>Среднее изменение отклика</span><span class="foot-muted" id="jitter-state">ОЖИДАНИЕ</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-heading"><span id="loss-title">ПОТЕРЯ ICMP-ПРОБ</span><span class="metric-icon packet-icon">◌</span></div>
+            <div class="metric-value"><strong id="loss-value">—</strong><span>%</span></div>
+            <div class="loss-track"><span id="loss-bar"></span></div>
+            <div class="metric-foot"><span id="loss-attempts">15 ICMP-попыток</span><span class="foot-muted" id="loss-state">ОЖИДАНИЕ</span></div>
+          </article>
+          <article class="metric-card route-card">
+            <div class="metric-heading"><span>ЛУЧШИЙ ТЕСТОВЫЙ УЗЕЛ</span><span class="metric-icon">◎</span></div>
+            <div class="route-main"><span class="route-flag">—</span><div><strong id="route-name">Не проверено</strong><small>TCP handshake · порт 443</small></div><span class="route-chevron">↗</span></div>
+            <div class="route-footer"><span class="route-pulse"></span><span id="route-status">Запустите проверку</span><span class="route-ms">— ms</span></div>
+          </article>
+        </section>
+
+        <section class="bottom-grid">
+          <article class="recent-card">
+            <div class="section-heading"><div><span class="eyebrow-mini">БЫСТРЫЙ ДОСТУП</span><h3>Выбери игру</h3></div><button class="text-button" id="see-games">Все игры <span>→</span></button></div>
+            <div class="game-list" id="game-list"><div class="empty-state">Загружаю каталог…</div></div>
+          </article>
+          <article class="tip-card">
+            <div class="tip-index">PING / NOTE <span>№ 014</span></div><div class="tip-art"><span class="tip-ring ring-a"></span><span class="tip-ring ring-b"></span><span class="tip-symbol">↯</span><span class="tip-star">✳</span></div>
+            <div class="tip-content"><span class="eyebrow-mini">ЧЕСТНО О ТЕСТЕ</span><h3>Измеряем отклик.<br />Не ускоряем игру.</h3><p>Проверяем TCP-соединение с публичными узлами. Игровой маршрут не меняется.</p><button class="learn-more" id="learn-more">Как измеряется <span>↗</span></button></div>
+          </article>
+        </section>
+        <footer class="disclaimer"><span class="demo-dot"></span>ICMP/TCP-ЗАМЕРЫ с компьютера, где запущено приложение · Публичные тестовые узлы, не игровые серверы; маршрут игры не меняется.</footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

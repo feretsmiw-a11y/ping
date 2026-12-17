@@ -1,0 +1,44 @@
+{
+  "name": "ping-network-diagnostics",
+  "version": "0.2.0",
+  "private": true,
+  "description": "PING Windows-first network diagnostics and game library",
+  "main": "desktop-main.cjs",
+  "scripts": {
+    "start": "node server.js",
+    "desktop": "electron .",
+    "dist:win": "electron-builder --win nsis --x64",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "electron": "^45.8.1",
+    "electron-builder": "^26.18.1"
+  },
+  "build": {
+    "appId": "ai.arena.ping",
+    "productName": "PING",
+    "files": [
+      "desktop-main.cjs",
+      "server.js",
+      "index.html",
+      "styles.css",
+      "app.js",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "PING-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
