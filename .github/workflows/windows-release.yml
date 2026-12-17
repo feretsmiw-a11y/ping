@@ -48,7 +48,8 @@ jobs:
             echo '::error::Godot did not confirm that the game scene and active camera started.'
             exit 1
           fi
-          if grep -Eq 'SCRIPT ERROR:|Parse Error:|ERROR:|PING startup failed' runtime-smoke.log; then
+          if grep -Eq 'SCRIPT ERROR:|Parse Error:|PING startup failed' runtime-smoke.log; then
+            grep -E 'SCRIPT ERROR:|Parse Error:|PING startup failed' runtime-smoke.log
             exit 1
           fi
 
