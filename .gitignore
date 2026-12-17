@@ -1,0 +1,21 @@
+# Godot generated files
+.godot/
+.import/
+.export/
+export.cfg
+
+# Build output
+build/
+builds/
+package/
+*.exe
+*.pck
+*.zip
+
+# Editor/IDE files
+.vscode/
+.idea/
+*.suo
+*.user
+*.userprefs
+*.tmp
