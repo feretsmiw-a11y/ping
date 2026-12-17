@@ -34,9 +34,20 @@ jobs:
 
       - name: Smoke test game startup and active camera
         run: |
-          set -o pipefail
-          godot --headless --path . --quit-after 120 2>&1 | tee runtime-smoke.log
-          grep -F 'PING startup OK:' runtime-smoke.log
+          set +e
+          godot --headless --path . --quit-after 120 > runtime-smoke.log 2>&1
+          godot_status=$?
+          set -e
+          cat runtime-smoke.log
+          if [ "$godot_status" -ne 0 ] || ! grep -Fq 'PING startup OK:' runtime-smoke.log; then
+            while IFS= read -r line; do
+              line=${line//'%'/'%25'}
+              line=${line//$'\r'/'%0D'}
+              echo "::error::$line"
+            done < runtime-smoke.log
+            echo '::error::Godot did not confirm that the game scene and active camera started.'
+            exit 1
+          fi
           if grep -Eq 'SCRIPT ERROR:|Parse Error:|ERROR:|PING startup failed' runtime-smoke.log; then
             exit 1
           fi
