@@ -19,7 +19,7 @@ npm test
 npm run dist:win
 ```
 
-The installer is written to `release/PING-Setup-0.2.0.exe`. The GitHub Actions workflow `.github/workflows/windows-build.yml` builds the installer on a Windows runner and publishes it as a workflow artifact when run on GitHub.
+The installer is written to `release/PING-Setup-0.2.0.exe`. The GitHub Actions workflow `.github/workflows/windows-build.yml` builds on a Windows runner. A manual dispatch on `arena/a712b64b-ping` publishes `v0.2.0` as a GitHub Release with the installer attached, but only after the Windows build and tests pass.
 
 For the browser preview / local diagnostics server:
 
