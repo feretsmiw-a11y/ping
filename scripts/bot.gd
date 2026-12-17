@@ -47,6 +47,8 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if game != null and (not game.match_started or game.match_paused):
+		return
 	if not is_instance_valid(target) or health <= 0.0:
 		return
 	_attack_cooldown = maxf(0.0, _attack_cooldown - delta)

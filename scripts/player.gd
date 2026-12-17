@@ -80,6 +80,12 @@ func _make_material(color: Color) -> StandardMaterial3D:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+		if game != null:
+			game.toggle_pause()
+		return
+	if game != null and (not game.match_started or game.match_paused):
+		return
 	if event is InputEventMouseButton and event.pressed:
 		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -95,8 +101,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		_apply_look(event.relative)
 	elif event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
-			KEY_ESCAPE:
-				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			KEY_SPACE:
 				jump()
 			KEY_Q:
@@ -129,6 +133,8 @@ func toggle_build_mode() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if game != null and (not game.match_started or game.match_paused):
+		return
 	if health <= 0.0:
 		return
 	if _reload_left > 0.0:

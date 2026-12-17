@@ -6,7 +6,7 @@
 
 Windows x64-сборка автоматически публикуется как `PING-windows-x64.zip` в [Releases репозитория PING](https://github.com/feretsmiw-a11y/ping/releases). Секреты и лицензия для сборки или публикации не нужны: workflow использует встроенный `GITHUB_TOKEN` этого репозитория.
 
-Распакуйте ZIP и запустите `PING.exe`. Экспорт встраивает ресурсы игры в EXE. Сборка запускается тегом `ping-godot-v0.2.1` или вручную через **Actions → PING Godot Windows release → Run workflow**.
+Распакуйте ZIP и запустите `PING.exe`. Экспорт встраивает ресурсы игры в EXE. Сборка `v0.2.4` доступна в Releases; новые сборки запускаются тегом `ping-godot-v0.2.5` или вручную через **Actions → PING Godot Windows release → Run workflow**. При запуске откроется главное меню: нажмите **НАЧАТЬ МАТЧ**.
 
 ## Открыть проект
 
