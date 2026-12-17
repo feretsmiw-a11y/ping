@@ -47,7 +47,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if game != null and (not game.match_started or game.match_paused):
+	if game != null and not game.call("is_match_active"):
 		return
 	if not is_instance_valid(target) or health <= 0.0:
 		return

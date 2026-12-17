@@ -84,7 +84,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if game != null:
 			game.toggle_pause()
 		return
-	if game != null and (not game.match_started or game.match_paused):
+	if game != null and not game.call("is_match_active"):
 		return
 	if event is InputEventMouseButton and event.pressed:
 		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
@@ -133,7 +133,7 @@ func toggle_build_mode() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if game != null and (not game.match_started or game.match_paused):
+	if game != null and not game.call("is_match_active"):
 		return
 	if health <= 0.0:
 		return

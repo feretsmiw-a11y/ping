@@ -84,6 +84,10 @@ func _process(delta: float) -> void:
 		refresh_hud()
 
 
+func is_match_active() -> bool:
+	return _match_started and not _match_paused and not _match_over
+
+
 func _register_input_actions() -> void:
 	var bindings := {
 		"move_left": KEY_A,
