@@ -50,11 +50,11 @@ func _physics_process(delta: float) -> void:
 	if not is_instance_valid(target) or health <= 0.0:
 		return
 	_attack_cooldown = maxf(0.0, _attack_cooldown - delta)
-	var offset := target.global_position - global_position
+	var offset: Vector3 = target.global_position - global_position
 	offset.y = 0.0
-	var distance := offset.length()
+	var distance: float = offset.length()
 	if distance > 1.85:
-		var direction := offset.normalized()
+		var direction: Vector3 = offset.normalized()
 		velocity.x = direction.x * MOVE_SPEED
 		velocity.z = direction.z * MOVE_SPEED
 		if direction.length_squared() > 0.01:

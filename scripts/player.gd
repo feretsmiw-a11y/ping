@@ -229,7 +229,7 @@ func get_ammo_status() -> String:
 func _try_build() -> void:
 	if game == null:
 		return
-	var cost := [30, 24, 18][build_piece]
+	var cost: int = [30, 24, 18][build_piece]
 	if wood < cost:
 		return
 	var forward := -global_transform.basis.z
