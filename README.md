@@ -4,11 +4,9 @@
 
 ## Windows EXE
 
-Готовая Windows x64-сборка публикуется как `PING-windows-x64.zip` в [Releases ЭВРИКШОТ](https://github.com/feretsmiw-a11y/evrikshot/releases), если настроен `EVRIKSHOT_RELEASE_TOKEN`. Если токен не задан, архив остаётся доступен во вкладке **Actions → запуск PING Godot Windows release → Artifacts** в течение 30 дней.
+Windows x64-сборка автоматически публикуется как `PING-windows-x64.zip` в [Releases репозитория PING](https://github.com/feretsmiw-a11y/ping/releases). Секреты и лицензия для сборки или публикации не нужны: workflow использует встроенный `GITHUB_TOKEN` этого репозитория.
 
-Распакуйте ZIP и запустите `PING.exe`. Экспорт встраивает ресурсы игры в EXE. Сборка запускается тегом `ping-godot-v0.2.0` или вручную через **Actions → PING Godot Windows release → Run workflow**.
-
-Для автоматической публикации в другом репозитории добавьте в `feretsmiw-a11y/ping` секрет `EVRIKSHOT_RELEASE_TOKEN` — fine-grained token с доступом **Contents: Read and write** только к `feretsmiw-a11y/evrikshot`. Для самой Godot-сборки секреты и лицензия не нужны.
+Распакуйте ZIP и запустите `PING.exe`. Экспорт встраивает ресурсы игры в EXE. Сборка запускается тегом `ping-godot-v0.2.1` или вручную через **Actions → PING Godot Windows release → Run workflow**.
 
 ## Открыть проект
 

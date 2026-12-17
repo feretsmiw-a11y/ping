@@ -12,7 +12,7 @@ on:
       - 'ping-godot-v*'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-and-publish:
@@ -53,24 +53,19 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Publish to Evrikshot Releases (optional token)
+      - name: Publish to PING Releases
         env:
-          GH_TOKEN: ${{ secrets.EVRIKSHOT_RELEASE_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
           INPUT_VERSION: ${{ inputs.version }}
           REF_NAME: ${{ github.ref_name }}
           REF_TYPE: ${{ github.ref_type }}
         run: |
-          if [ -z "$GH_TOKEN" ]; then
-            echo '::notice::The Windows build is available as an Actions artifact. Add EVRIKSHOT_RELEASE_TOKEN to publish automatically to Evrikshot Releases.'
-            exit 0
-          fi
           if [ "$REF_TYPE" = "tag" ]; then
             RELEASE_TAG="$REF_NAME"
           else
             RELEASE_TAG="ping-godot-${INPUT_VERSION}"
           fi
           gh release create "$RELEASE_TAG" PING-windows-x64.zip \
-            --repo feretsmiw-a11y/evrikshot \
-            --target main \
+            --repo feretsmiw-a11y/ping \
             --title "PING ${RELEASE_TAG} — Windows x64" \
             --notes "PING is an original offline arena game. Extract PING-windows-x64.zip and run PING.exe."
