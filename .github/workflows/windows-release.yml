@@ -19,13 +19,10 @@ jobs:
     name: Build Windows x64 and publish to Evrikshot Releases
     runs-on: ubuntu-latest
     steps:
-      - name: Check required secrets
+      - name: Check Unity license
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
-          EVRIKSHOT_RELEASE_TOKEN: ${{ secrets.EVRIKSHOT_RELEASE_TOKEN }}
-        run: |
-          test -n "$UNITY_LICENSE" || { echo '::error::Add the Unity license file as the UNITY_LICENSE Actions secret.'; exit 1; }
-          test -n "$EVRIKSHOT_RELEASE_TOKEN" || { echo '::error::Add a contents-write token for feretsmiw-a11y/evrikshot as EVRIKSHOT_RELEASE_TOKEN.'; exit 1; }
+        run: test -n "$UNITY_LICENSE" || { echo '::error::Add the Unity license file as the UNITY_LICENSE Actions secret.'; exit 1; }
 
       - name: Check out PING
         uses: actions/checkout@v4
@@ -50,13 +47,25 @@ jobs:
           cd build/Windows
           zip -r ../../PING-windows-x64.zip PING.exe PING_Data
 
-      - name: Publish to Evrikshot Releases
+      - name: Keep build downloadable from Actions
+        uses: actions/upload-artifact@v4
+        with:
+          name: PING-windows-x64
+          path: PING-windows-x64.zip
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish to Evrikshot Releases (optional token)
         env:
           GH_TOKEN: ${{ secrets.EVRIKSHOT_RELEASE_TOKEN }}
           INPUT_VERSION: ${{ inputs.version }}
           REF_NAME: ${{ github.ref_name }}
           REF_TYPE: ${{ github.ref_type }}
         run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo '::notice::Build artifact is available on this Actions run; set EVRIKSHOT_RELEASE_TOKEN to publish automatically to Evrikshot Releases.'
+            exit 0
+          fi
           if [ "$REF_TYPE" = "tag" ]; then
             RELEASE_TAG="$REF_NAME"
           else

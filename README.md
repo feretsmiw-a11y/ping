@@ -12,12 +12,11 @@
 
 Workflow `.github/workflows/windows-release.yml` собирает Windows x64 в Unity 2022.3.62f1 и публикует архив в Releases `feretsmiw-a11y/evrikshot`.
 
-Нужно один раз настроить в репозитории `feretsmiw-a11y/ping` → **Settings → Secrets and variables → Actions**:
+Для сборки нужно настроить в репозитории `feretsmiw-a11y/ping` → **Settings → Secrets and variables → Actions** секрет `UNITY_LICENSE` — лицензию Unity в формате, который принимает GameCI.
 
-- `UNITY_LICENSE` — файл лицензии Unity в формате, который принимает GameCI.
-- `EVRIKSHOT_RELEASE_TOKEN` — fine-grained GitHub token, ограниченный репозиторием `feretsmiw-a11y/evrikshot`, с разрешением **Contents: Read and write**. Он нужен, поскольку встроенный `GITHUB_TOKEN` из `ping` не может создавать релизы в другом репозитории.
+Для автоматической публикации прямо в Releases репозитория Evrikshot дополнительно задайте `EVRIKSHOT_RELEASE_TOKEN` — fine-grained GitHub token, ограниченный репозиторием `feretsmiw-a11y/evrikshot`, с разрешением **Contents: Read and write**. Без него собранный ZIP всё равно сохраняется как downloadable artifact в Actions на 30 дней.
 
-Затем можно запустить **Actions → PING Windows release → Run workflow** (версия по умолчанию `v0.1.0`) или создать и отправить тег `ping-v0.1.0` в эту ветку. Workflow создаст релиз `ping-v0.1.0` в репозитории Evrikshot. Уже существующий тег/релиз с таким именем нужно заменить новой версией, например `v0.1.1`, чтобы не перезаписывать релиз.
+Запустите **Actions → PING Windows release → Run workflow** (версия по умолчанию `v0.1.0`) или отправьте тег `ping-v1.0.0`. При заданном токене workflow создаёт релиз в Evrikshot; без токена архив доступен среди artifacts этого запуска. Для новых релизов используйте новый тег, например `ping-v1.0.1`.
 
 ## Открыть проект в Unity
 
