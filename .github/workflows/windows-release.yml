@@ -1,62 +1,49 @@
-name: PING Windows release
+name: PING Godot Windows release
 
 on:
   workflow_dispatch:
     inputs:
       version:
-        description: Release version (for example v0.1.0)
+        description: Release version (for example v0.2.0)
         required: true
-        default: v0.1.0
+        default: v0.2.0
   push:
     tags:
-      - 'ping-v*'
+      - 'ping-godot-v*'
 
 permissions:
   contents: read
 
 jobs:
   build-and-publish:
-    name: Build Windows x64 and publish to Evrikshot Releases
+    name: Export PING for Windows x64
     runs-on: ubuntu-latest
     steps:
-      - name: Check Unity activation settings
-        env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
-          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
-          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
-          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
-        run: |
-          if [ -n "$UNITY_LICENSE" ] || { [ -n "$UNITY_EMAIL" ] && [ -n "$UNITY_PASSWORD" ] && [ -n "$UNITY_SERIAL" ]; }; then
-            exit 0
-          fi
-          echo '::error::Provide a valid .ulf file as UNITY_LICENSE, or set UNITY_EMAIL, UNITY_PASSWORD, and UNITY_SERIAL Actions secrets.'
-          exit 1
-
       - name: Check out PING
         uses: actions/checkout@v4
 
-      - name: Build PING for Windows x64
-        uses: game-ci/unity-builder@v4
-        env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
-          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
-          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
-          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+      - name: Install Godot and Windows export templates
+        uses: chickensoft-games/setup-godot@v2
         with:
-          projectPath: .
-          unityVersion: 2022.3.62f1
-          targetPlatform: StandaloneWindows64
-          buildMethod: PingBuild.BuildWindows
-          buildName: PING.exe
-          buildsPath: build
-          allowDirtyBuild: false
+          version: 4.4.1
+          use-dotnet: false
+          include-templates: true
 
-      - name: Package portable game folder
+      - name: Import project and validate scripts
+        run: godot --headless --editor --path . --quit
+
+      - name: Export Windows x64 executable
         run: |
-          test -f build/Windows/PING.exe
-          test -d build/Windows/PING_Data
-          cd build/Windows
-          zip -r ../../PING-windows-x64.zip PING.exe PING_Data
+          mkdir -p build
+          godot --headless --path . --export-release "Windows Desktop" build/PING.exe
+          test -s build/PING.exe
+
+      - name: Package portable Windows executable
+        run: |
+          mkdir -p package
+          cp build/PING.exe package/PING.exe
+          cd package
+          zip -9 ../PING-windows-x64.zip PING.exe
 
       - name: Keep build downloadable from Actions
         uses: actions/upload-artifact@v4
@@ -74,16 +61,16 @@ jobs:
           REF_TYPE: ${{ github.ref_type }}
         run: |
           if [ -z "$GH_TOKEN" ]; then
-            echo '::notice::Build artifact is available on this Actions run; set EVRIKSHOT_RELEASE_TOKEN to publish automatically to Evrikshot Releases.'
+            echo '::notice::The Windows build is available as an Actions artifact. Add EVRIKSHOT_RELEASE_TOKEN to publish automatically to Evrikshot Releases.'
             exit 0
           fi
           if [ "$REF_TYPE" = "tag" ]; then
             RELEASE_TAG="$REF_NAME"
           else
-            RELEASE_TAG="ping-${INPUT_VERSION}"
+            RELEASE_TAG="ping-godot-${INPUT_VERSION}"
           fi
           gh release create "$RELEASE_TAG" PING-windows-x64.zip \
             --repo feretsmiw-a11y/evrikshot \
             --target main \
             --title "PING ${RELEASE_TAG} — Windows x64" \
-            --notes "PING is an original, offline third-person arena prototype. Download PING-windows-x64.zip, extract the complete folder, and run PING.exe."
+            --notes "PING is an original offline arena game. Extract PING-windows-x64.zip and run PING.exe."
