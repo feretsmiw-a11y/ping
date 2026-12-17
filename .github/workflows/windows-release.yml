@@ -19,10 +19,18 @@ jobs:
     name: Build Windows x64 and publish to Evrikshot Releases
     runs-on: ubuntu-latest
     steps:
-      - name: Check Unity license
+      - name: Check Unity activation settings
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
-        run: test -n "$UNITY_LICENSE" || { echo '::error::Add the Unity license file as the UNITY_LICENSE Actions secret.'; exit 1; }
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        run: |
+          if [ -n "$UNITY_LICENSE" ] || { [ -n "$UNITY_EMAIL" ] && [ -n "$UNITY_PASSWORD" ] && [ -n "$UNITY_SERIAL" ]; }; then
+            exit 0
+          fi
+          echo '::error::Provide a valid .ulf file as UNITY_LICENSE, or set UNITY_EMAIL, UNITY_PASSWORD, and UNITY_SERIAL Actions secrets.'
+          exit 1
 
       - name: Check out PING
         uses: actions/checkout@v4
@@ -31,13 +39,16 @@ jobs:
         uses: game-ci/unity-builder@v4
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
         with:
           projectPath: .
           unityVersion: 2022.3.62f1
           targetPlatform: StandaloneWindows64
           buildMethod: PingBuild.BuildWindows
           buildName: PING.exe
-          buildPath: build
+          buildsPath: build
           allowDirtyBuild: false
 
       - name: Package portable game folder

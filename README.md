@@ -12,7 +12,7 @@
 
 Workflow `.github/workflows/windows-release.yml` собирает Windows x64 в Unity 2022.3.62f1 и публикует архив в Releases `feretsmiw-a11y/evrikshot`.
 
-Для сборки нужно настроить в репозитории `feretsmiw-a11y/ping` → **Settings → Secrets and variables → Actions** секрет `UNITY_LICENSE` — лицензию Unity в формате, который принимает GameCI.
+Для сборки в репозитории `feretsmiw-a11y/ping` → **Settings → Secrets and variables → Actions** добавьте либо `UNITY_LICENSE` со всем содержимым активированного Unity `.ulf` файла, либо три секрета `UNITY_EMAIL`, `UNITY_PASSWORD` и `UNITY_SERIAL` для лицензии с serial. Не публикуйте значения этих секретов.
 
 Для автоматической публикации прямо в Releases репозитория Evrikshot дополнительно задайте `EVRIKSHOT_RELEASE_TOKEN` — fine-grained GitHub token, ограниченный репозиторием `feretsmiw-a11y/evrikshot`, с разрешением **Contents: Read and write**. Без него собранный ZIP всё равно сохраняется как downloadable artifact в Actions на 30 дней.
 
